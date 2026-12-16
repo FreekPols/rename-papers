@@ -1,0 +1,14 @@
+[workspace]
+authors = ["FreekPols <c.f.j.pols@tudelft.nl>"]
+channels = ["conda-forge"]
+name = "rename-papers"
+platforms = ["win-64"]
+version = "0.1.0"
+
+[tasks]
+v4 = "python rename_papers_V4.py"
+v5 = "python rename_papers_V5.py"
+
+[dependencies]
+python = "3.14.*"
+"pdfminer.six" = ">=20260107,<20260108"
