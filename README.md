@@ -21,14 +21,50 @@ Version 5 provides both a graphical user interface (GUI) and a command-line inte
 ## Versions
 |version|features|state|
 |---|---|---|
-|V5| incl markdown table & .bib file | not tested|
+|V5| incl markdown table & .bib file |tested|
 |V4| renaming|tested|
 
 
 
 ## Installation
 
-### Requirements
+### Recommended: Pixi
+
+The repository includes a `pixi.toml` manifest for managing the Python environment and running the application. This is the recommended setup for Windows users.
+
+1. Install [Pixi](https://pixi.sh/) if it is not already installed.
+2. Clone this repository and open a terminal in its root directory (where `pixi.toml` is located).
+3. Install the project environment:
+
+```bash
+pixi install
+```
+
+The manifest specifies the following environment:
+
+| Setting | Value |
+| --- | --- |
+| Workspace | `rename-papers` |
+| Workspace version | `0.1.0` |
+| Platform | `win-64` (64-bit Windows) |
+| Package channel | `conda-forge` |
+| Python | `3.14.*` |
+| `pdfminer.six` | `>=20260107,<20260108` |
+
+Pixi installs the specified dependencies in a dedicated project environment; a separate Python or pip installation is not required for this setup. Internet access may be required to install the environment initially, but the application itself processes PDFs locally.
+
+The manifest defines two tasks:
+
+| Command | Action |
+| --- | --- |
+| `pixi run v5` | Launch Version 5 (current version). |
+| `pixi run v4` | Launch Version 4 (legacy version). |
+
+The tasks use the corresponding Python scripts in the repository. This README describes Version 5.
+
+> **Platform note:** The supplied Pixi manifest currently targets Windows only. For macOS or Linux, use the manual installation below, or extend the manifest with the appropriate platform and verify that the dependencies are available.
+### Manual installation
+#### Requirements
 
 - Python 3 (Python 3.10 or newer recommended).
 - `pdfminer.six` for PDF text and layout extraction.
